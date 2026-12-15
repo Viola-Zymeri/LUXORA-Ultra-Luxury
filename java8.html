@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events dhe Validim Formash</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: darkblue;
+        }
+
+        section {
+            border: 2px solid gray;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #divNgjarje {
+            background-color: white;
+            border: 2px solid black;
+            padding: 30px;
+            text-align: center;
+        }
+
+        input {
+            display: block;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 250px;
+        }
+
+        .gabim {
+            color: red;
+            font-size: 14px;
+        }
+
+        .sukses {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Events & Validim Formash – Ushtrimi 8</h1>
+
+    <section>
+        <h2>Detyra 1 – Numëruesi</h2>
+
+        <p id="numri">0</p>
+
+        <button id="rrit">+1</button>
+        <button id="rivendos">Rivendos</button>
+    </section>
+
+
+    <section>
+        <h2>Detyra 2 – Ngjarjet Mouse</h2>
+
+        <div id="divNgjarje">
+            Lëviz mausin mbi këtë div!
+        </div>
+    </section>
+
+
+    <section>
+        <h2>Detyra 3 – Ndryshimi i ngjyrës</h2>
+
+        <button class="ngjyra" data-color="red">Kuq</button>
+        <button class="ngjyra" data-color="green">Gjelbër</button>
+        <button class="ngjyra" data-color="blue">Kaltër</button>
+    </section>
+
+
+    <section>
+        <h2>Detyra 4 – Formulari i thjeshtë</h2>
+
+        <form id="form1">
+
+            <label for="emri1">Emri:</label>
+            <input type="text" id="emri1">
+
+            <label for="mbiemri1">Mbiemri:</label>
+            <input type="text" id="mbiemri1">
+
+            <button type="submit">Dërgo</button>
+
+        </form>
+    </section>
+
+
+    <section>
+        <h2>Detyra 5 – Formulari i regjistrimit</h2>
+
+        <form id="form2" novalidate>
+
+            <label for="perdoruesi">Përdoruesi:</label>
+            <input type="text" id="perdoruesi">
+            <span class="gabim" id="gabimPerdoruesi"></span>
+
+            <label for="fjalekalimi">Fjalëkalimi:</label>
+            <input type="password" id="fjalekalimi">
+            <span class="gabim" id="gabimFjalekalimi"></span>
+
+            <label for="emri2">Emri:</label>
+            <input type="text" id="emri2">
+            <span class="gabim" id="gabimEmri"></span>
+
+            <label for="mbiemri2">Mbiemri:</label>
+            <input type="text" id="mbiemri2">
+            <span class="gabim" id="gabimMbiemri"></span>
+
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+            <span class="gabim" id="gabimEmail"></span>
+
+            <label for="telefon">Telefon:</label>
+            <input type="text" id="telefon">
+            <span class="gabim" id="gabimTelefon"></span>
+
+            <br>
+
+            <button type="submit">Regjistrohu</button>
+
+            <p id="mesazhiSukses" class="sukses"></p>
+
+        </form>
+    </section>
+
+
+    <script>
+
+
+        let numri = 0;
+
+        document.getElementById("rrit").onclick = () => {
+            numri++;
+
+            document.getElementById("numri").textContent = numri;
+        };
+
+        document.getElementById("rivendos").onclick = () => {
+            numri = 0;
+
+            document.getElementById("numri").textContent = numri;
+        };
+
+
+
+        let divNgjarje = document.getElementById("divNgjarje");
+
+        divNgjarje.addEventListener("mouseover", () => {
+            divNgjarje.style.backgroundColor = "red";
+        });
+
+        divNgjarje.addEventListener("mouseout", () => {
+            divNgjarje.style.backgroundColor = "white";
+        });
+
+        divNgjarje.addEventListener("dblclick", () => {
+            divNgjarje.textContent = "Klikuat dy herë!";
+        });
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            let butonat = document.querySelectorAll(".ngjyra");
+
+            function ndryshoNgjyren(event) {
+                let ngjyra = event.target.dataset.color;
+
+                document.body.style.backgroundColor = ngjyra;
+            }
+
+            butonat.forEach(buton => {
+                buton.addEventListener("click", ndryshoNgjyren);
+            });
+
+
+
+        document.getElementById("form1").addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            let emri = document.getElementById("emri1");
+            let mbiemri = document.getElementById("mbiemri1");
+
+            if (emri.value.trim() === "") {
+                alert("Ju lutem shkruani emrin!");
+                emri.focus();
+                return;
+            }
+
+            if (mbiemri.value.trim() === "") {
+                alert("Ju lutem shkruani mbiemrin!");
+                mbiemri.focus();
+                return;
+            }
+
+            alert("Formulari u validua!");
+
+        });
+
+
+
+
+        document.getElementById("form2").addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            // Marrja e vlerave nga fushat
+
+            let perdoruesi = document.getElementById("perdoruesi");
+            let fjalekalimi = document.getElementById("fjalekalimi");
+            let emri = document.getElementById("emri2");
+            let mbiemri = document.getElementById("mbiemri2");
+            let email = document.getElementById("email");
+            let telefon = document.getElementById("telefon");
+
+
+            let gabimPerdoruesi = document.getElementById("gabimPerdoruesi");
+            let gabimFjalekalimi = document.getElementById("gabimFjalekalimi");
+            let gabimEmri = document.getElementById("gabimEmri");
+            let gabimMbiemri = document.getElementById("gabimMbiemri");
+            let gabimEmail = document.getElementById("gabimEmail");
+            let gabimTelefon = document.getElementById("gabimTelefon");
+
+            let mesazhiSukses = document.getElementById("mesazhiSukses");
+
+
+            gabimPerdoruesi.textContent = "";
+            gabimFjalekalimi.textContent = "";
+            gabimEmri.textContent = "";
+            gabimMbiemri.textContent = "";
+            gabimEmail.textContent = "";
+            gabimTelefon.textContent = "";
+
+            mesazhiSukses.textContent = "";
+
+            let valid = true;
+
+
+
+            if (perdoruesi.value.trim() === "") {
+                gabimPerdoruesi.textContent = "Përdoruesi nuk mund të jetë bosh!";
+                valid = false;
+            }
+
+
+
+            let regexFjalekalimi = /^(?=.*\d).{8,}$/;
+
+            if (fjalekalimi.value === "") {
+                gabimFjalekalimi.textContent = "Fjalëkalimi nuk mund të jetë bosh!";
+                valid = false;
+            }
+            else if (!regexFjalekalimi.test(fjalekalimi.value)) {
+                gabimFjalekalimi.textContent =
+                    "Fjalëkalimi duhet të ketë së paku 8 karaktere dhe një shifër!";
+                valid = false;
+            }
+
+
+
+            if (emri.value.trim() === "") {
+                gabimEmri.textContent = "Emri nuk mund të jetë bosh!";
+                valid = false;
+            }
+
+
+
+            if (mbiemri.value.trim() === "") {
+                gabimMbiemri.textContent = "Mbiemri nuk mund të jetë bosh!";
+                valid = false;
+            }
+
+
+
+            let regexEmail =
+                /^([A-Za-z0-9_\-.])+@([A-Za-z0-9_\-.])+\.([A-Za-z]{2,4})$/;
+
+            if (email.value.trim() === "") {
+                gabimEmail.textContent = "Email nuk mund të jetë bosh!";
+                valid = false;
+            }
+            else if (!regexEmail.test(email.value)) {
+                gabimEmail.textContent = "Email nuk është valid!";
+                valid = false;
+            }
+
+
+
+            let regexTelefon =
+                /^(?:\(\d{3}\)-\d{3}-\d{4}|\d{3}-\d{3}-\d{4}|\d{10})$/;
+
+            if (telefon.value.trim() === "") {
+                gabimTelefon.textContent = "Telefoni nuk mund të jetë bosh!";
+                valid = false;
+            }
+            else if (!regexTelefon.test(telefon.value)) {
+                gabimTelefon.textContent = "Numri i telefonit nuk është valid!";
+                valid = false;
+            }
+
+
+
+            if (valid) {
+                mesazhiSukses.textContent =
+                    "Regjistrimi u krye me sukses!";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
